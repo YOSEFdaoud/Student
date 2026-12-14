@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>منصة الطلاب</title>
+<meta name="claude:search" content="منصة تعليمية للطلاب بها مواد دراسية وفيديوهات وكويزات وملاحظات وملفات PDF وجدول محاضرات. تحتوي على تسجيل دخول وإنشاء حساب للطلاب ولوحة تحكم للأدمن لإدارة المواد والمحتوى والجدول والطلاب. تشبه أنظمة إدارة التعلم LMS.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f3f4fb;--card:rgba(255,255,255,.85);--tx:#14172b;--mu:#667085;--bd:rgba(99,102,241,.15);--ac:#6366f1;--ac2:#ec4899;--ok:#16a34a;--er:#dc2626;--sh:0 10px 30px rgba(99,102,241,.12);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0d1a;--card:rgba(28,32,58,.7);--tx:#eef0ff;--mu:#9aa3c7;--bd:rgba(129,140,248,.2);--sh:0 10px 30px rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b0d1a;--card:rgba(28,32,58,.7);--tx:#eef0ff;--mu:#9aa3c7;--bd:rgba(129,140,248,.2);--sh:0 10px 30px rgba(0,0,0,.4);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Tahoma,"Segoe UI",system-ui,sans-serif;line-height:1.6;min-height:100vh;overflow-x:hidden}
+body::before,body::after{content:"";position:fixed;z-index:-1;width:46vmax;height:46vmax;border-radius:50%;filter:blur(90px);opacity:.35;animation:float 18s ease-in-out infinite}
+body::before{background:var(--ac);top:-15vmax;right:-10vmax}
+body::after{background:var(--ac2);bottom:-18vmax;left:-12vmax;animation-delay:-9s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(6vmax,5vmax) scale(1.15)}}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes grad{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+@keyframes pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--bd);padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;animation:pop .5s both}
+header b{font-size:18px;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+header small{display:block;color:var(--mu);font-size:12px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{background:transparent;color:var(--tx);border:1px solid var(--bd);padding:7px 13px;border-radius:99px;font:inherit;font-size:14px;cursor:pointer;transition:.25s}
+nav button:hover{transform:translateY(-2px);border-color:var(--ac)}
+nav button.on{background:linear-gradient(90deg,var(--ac),var(--ac2));color:#fff;border-color:transparent;box-shadow:var(--sh)}
+main{max-width:980px;margin:0 auto;padding:18px;animation:up .6s both}
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:34px 22px;margin-bottom:22px;color:#fff;background:linear-gradient(120deg,#6366f1,#8b5cf6,#ec4899,#6366f1);background-size:300% 300%;animation:grad 10s ease infinite,pop .7s both;box-shadow:var(--sh)}
+.hero::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.15);top:-70px;left:-50px;animation:float 9s ease-in-out infinite}
+.hero h1{margin:0 0 4px;font-size:clamp(24px,5vw,38px)}.hero p{margin:0 0 18px;opacity:.9}
+.stats{display:flex;gap:12px;flex-wrap:wrap}
+.stats div{background:rgba(255,255,255,.18);backdrop-filter:blur(6px);border-radius:14px;padding:10px 18px;min-width:90px;text-align:center}
+.stats b{display:block;font-size:26px}.stats span{font-size:12px;opacity:.9}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.card{background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:var(--sh);animation:up .55s both}
+.grid .card{margin:0;cursor:pointer;animation-delay:calc(var(--i,0)*70ms);transition:transform .3s,box-shadow .3s,border-color .3s}
+.grid .card:hover{transform:translateY(-6px) rotate(-.6deg);border-color:var(--ac);box-shadow:0 18px 40px rgba(99,102,241,.28)}
+.ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:24px;margin-bottom:10px;background:linear-gradient(135deg,var(--ac),var(--ac2));transition:transform .4s}
+.grid .card:hover .ic{transform:rotate(12deg) scale(1.12)}
+h2{margin:4px 0 14px;font-size:22px}h3{margin:0 0 8px;font-size:16px}
+.mu{color:var(--mu);font-size:13px}
+input,select,textarea{width:100%;padding:10px 12px;margin:4px 0 9px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit;transition:.2s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 4px rgba(99,102,241,.18)}
+textarea{min-height:90px}
+button.b{position:relative;overflow:hidden;background:linear-gradient(90deg,var(--ac),var(--ac2));background-size:200% 100%;color:#fff;border:0;padding:10px 20px;border-radius:10px;font:inherit;cursor:pointer;transition:.3s;box-shadow:var(--sh)}
+button.b:hover{background-position:100% 0;transform:translateY(-2px)}button.b:active{transform:scale(.97)}
+button.g,button.d{background:transparent;padding:5px 11px;border-radius:99px;font:inherit;font-size:13px;cursor:pointer;transition:.2s}
+button.g{color:var(--ac);border:1px solid var(--ac)}button.g:hover{background:var(--ac);color:#fff}
+button.d{color:var(--er);border:1px solid var(--er)}button.d:hover{background:var(--er);color:#fff}
+.auth{max-width:400px;margin:40px auto;padding:26px;animation:pop .6s both}
+.auth h2{background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent;font-size:28px}
+.err{color:var(--er);font-size:14px;min-height:20px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{padding:8px 14px;border-radius:99px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;cursor:pointer;transition:.25s}
+.tabs button:hover{transform:translateY(-2px)}
+.tabs button.on{background:linear-gradient(90deg,var(--ac),var(--ac2));color:#fff;border-color:transparent}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid var(--bd);transition:.2s}
+.row:hover{padding-inline-start:6px}.row:last-child{border:0}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:480px}
+th,td{padding:10px;border-bottom:1px solid var(--bd);text-align:start;font-size:14px}
+th{background:linear-gradient(90deg,var(--ac),var(--ac2));color:#fff}
+tr:hover td{background:rgba(99,102,241,.08)}
+tbody tr,tr{animation:up .5s both}
+video,iframe{width:100%;border:0;border-radius:14px;background:#000;aspect-ratio:16/9;box-shadow:var(--sh)}
+.tag{display:inline-block;font-size:12px;padding:2px 10px;border-radius:99px;background:rgba(99,102,241,.14);color:var(--ac);margin-inline-end:6px}
+.q{margin:10px 0}.q label{display:block;padding:5px 8px;border-radius:8px;cursor:pointer;transition:.2s}.q label:hover{background:rgba(99,102,241,.1)}
+.ok{color:var(--ok)}.bad{color:var(--er)}
+pre{white-space:pre-wrap;font-family:inherit;margin:0}
+@keyframes hue{to{filter:blur(90px) hue-rotate(360deg)}}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.15) translate(-2%,-2%)}}
+@keyframes slide{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}50%{box-shadow:0 0 0 8px rgba(34,197,94,0)}}
+@keyframes toast{0%{opacity:0;transform:translate(-50%,30px)}12%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-10px)}}
+body::before,body::after{animation:float 18s ease-in-out infinite,hue 16s linear infinite}
+body::after{animation-delay:-9s,-6s}
+header b{background-size:200% 100%;animation:grad 5s linear infinite}
+.hero .bn{position:absolute;inset:0;background-size:cover;background-position:center;animation:kb 22s ease-in-out infinite alternate;opacity:.45}
+.hero>*:not(.bn){position:relative;z-index:1}
+.hd{display:flex;align-items:center}
+.lg{width:38px;height:38px;border-radius:11px;object-fit:cover;margin-inline-end:10px;box-shadow:var(--sh)}
+.grid .card{overflow:hidden}
+.cv{height:110px;margin:-16px -16px 12px;background-size:cover;background-position:center;transition:transform .5s}
+.grid .card:hover .cv{transform:scale(1.08)}
+.cvb{height:190px;border-radius:18px;background-size:cover;background-position:center;margin:10px 0;box-shadow:var(--sh);animation:pop .6s both}
+.pv{height:30px;border-radius:6px;vertical-align:middle;margin-inline-start:8px}
+.adh{padding:2px;border-radius:20px;background:linear-gradient(120deg,#6366f1,#ec4899,#22d3ee,#6366f1);background-size:300% 300%;animation:grad 6s linear infinite;margin-bottom:14px}
+.adh>div{background:var(--bg);border-radius:18px;padding:16px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.adh h2{margin:0}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#22c55e;margin-inline-end:6px;animation:pulse 1.8s infinite}
+.stats.sd div{background:rgba(99,102,241,.12);color:var(--tx);min-width:74px;padding:8px 14px}
+.stats.sd b{font-size:22px;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats.sd span{color:var(--mu)}
+.tc{animation:slide .45s both}
+.tc .row{animation:slide .45s both}
+.tc .row:nth-child(2){animation-delay:.05s}.tc .row:nth-child(3){animation-delay:.1s}.tc .row:nth-child(4){animation-delay:.15s}.tc .row:nth-child(5){animation-delay:.2s}
+.toast{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:50%;z-index:99;background:linear-gradient(90deg,var(--ac),var(--ac2));color:#fff;padding:10px 22px;border-radius:99px;box-shadow:var(--sh);animation:toast 2.6s both}
+#app:not(.an) :is(main,.card,tr,header,.tc,.row,.cvb,.nc,.pb i,.m,.hero){animation:none}
+@keyframes bobA{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes swing{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
+@keyframes tw{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@keyframes wv{to{transform:translateX(-80px)}}
+@keyframes glw{0%,100%{opacity:.12;transform:scale(1)}50%{opacity:.3;transform:scale(1.12)}}
+.art *{transform-box:fill-box;transform-origin:center}
+.hero>svg.art{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:min(310px,44%);height:auto;z-index:1}
+.art .bob{animation:bobA 4s ease-in-out infinite}.art .bob2{animation:bobA 5s ease-in-out infinite reverse}
+.art .tas{transform-origin:50% 0;animation:swing 2.4s ease-in-out infinite}
+.art .st{animation:tw 2.4s ease-in-out infinite}
+.art .orb{animation:orbit 14s linear infinite}
+.art .wv1{animation:wv 6s linear infinite}.art .wv2{animation:wv 9s linear infinite reverse}
+.art .glow{animation:glw 4s ease-in-out infinite}
+.hero{min-height:210px}
+.hero.hs{margin-bottom:18px}
+@media(max-width:600px){.hero>svg.art{opacity:.4;width:64%}}
+@keyframes fill{from{width:0}}
+main.wide{max-width:1180px}
+.lay{display:grid;grid-template-columns:270px 1fr;gap:16px;align-items:start}
+.side{position:sticky;top:calc(70px + env(safe-area-inset-top,0px));text-align:center}
+.side .card{margin:0}
+@media(max-width:800px){.lay{grid-template-columns:1fr}.side{display:none;position:static}.side.open{display:block}}
+.av{width:44px;height:44px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-inline-end:8px;border:3px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,var(--ac),var(--ac2)) border-box;background-size:auto,300% 300%}
+.av.ph{display:inline-grid;place-items:center;color:#fff;font-weight:700;background:linear-gradient(135deg,var(--ac),var(--ac2))}
+.avw{position:relative;display:inline-block;cursor:pointer}.avw .av{margin:0 0 6px;box-shadow:var(--sh)}
+.cam{position:absolute;bottom:4px;inset-inline-end:-2px;background:var(--card);border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-size:13px;box-shadow:var(--sh)}
+.pb{height:10px;border-radius:99px;background:var(--bd);overflow:hidden}
+.pb i{display:block;height:100%;width:var(--w);border-radius:99px;background:linear-gradient(90deg,var(--ac),var(--ac2));animation:fill 1s both}
+.big{font-size:46px;font-weight:700;line-height:1.1;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.news{margin:0 0 24px}
+.nh{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.live{width:12px;height:12px;border-radius:50%;background:#ef4444;animation:pulse2 1.6s infinite}
+@keyframes pulse2{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.6)}50%{box-shadow:0 0 0 9px rgba(239,68,68,0)}}
+.nl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.nc{position:relative;background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--bd);border-radius:16px;padding:16px 16px 12px;box-shadow:var(--sh);overflow:hidden;animation:up .55s both;animation-delay:calc(var(--i,0)*80ms);transition:transform .3s,box-shadow .3s}
+.nc::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:5px;background:linear-gradient(180deg,var(--ac),var(--ac2),var(--ac));background-size:100% 300%;animation:grad 4s linear infinite}
+.nc:hover{transform:translateY(-5px);box-shadow:0 16px 36px rgba(99,102,241,.25)}
+.nc h3{margin:0 0 6px;padding-inline-end:48px}.nc p{margin:0 0 10px;white-space:pre-wrap;font-size:14px}
+.nc time{font-size:12px;color:var(--mu)}
+.nw{position:absolute;top:12px;inset-inline-end:12px;background:linear-gradient(90deg,#ef4444,#f59e0b,#ef4444);background-size:200% 100%;animation:grad 2s linear infinite;color:#fff;padding:1px 10px;border-radius:99px;font-size:11px}
+.pin{position:absolute;top:34px;inset-inline-end:14px;font-size:14px}
+.chat{display:flex;flex-direction:column;height:min(68vh,560px);padding:10px}
+.msgs{flex:1;overflow-y:auto;padding:6px}
+.m{display:flex;gap:8px;margin:10px 0;animation:pop .3s both;align-items:flex-end}
+.m.me{flex-direction:row-reverse}.m .av{width:32px;height:32px;margin:0}
+.bb{background:var(--bg);padding:8px 12px;border-radius:14px;max-width:78%;word-break:break-word;white-space:pre-wrap}
+.m.me .bb{background:linear-gradient(90deg,var(--ac),var(--ac2));color:#fff}
+.mn{font-size:12px;font-weight:700;margin-bottom:2px}.m.me .mn .mu{color:#fff;opacity:.8}
+.cin{display:flex;gap:8px;padding-top:8px}.cin input{margin:0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const DAYS=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
+const TYPES={video:'🎬 فيديو',pdf:'📄 PDF',note:'📝 ملاحظة',quiz:'❓ كويز'};
+let db=null,assets=null,owner=false,loaded=0;
+const S={news:[],prog:{},chat:{},sideOpen:innerWidth>=800,subjects:[],items:[],sched:[],accts:[],site:{name:'منصة الطلاب',tagline:'كل موادك في مكان واحد',color:'#2563eb'},me:null,admin:false,v:'home',sid:null,tab:'subjects',err:'',mode:'login'};
+let DID='';try{DID=localStorage.getItem('did')||(crypto.randomUUID?crypto.randomUUID():uid());localStorage.setItem('did',DID)}catch(e){DID=uid()}
+const $=id=>document.getElementById(id);
+const val=id=>($(id)?.value||'').trim();
+async function hash(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function render(force){
+  if(!force&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||''))return;
+  document.documentElement.style.setProperty('--ac',S.site.color||'#2563eb');
+  document.title=S.site.name;
+  const a=$('app');const k=[S.v,S.tab,S.sid,S.mode,!!S.me,S.admin].join();a.className=k!==S.k?'an':'';S.k=k;
+  if(!db){a.innerHTML='<main><div class="card"><h2>جاري التحميل…</h2></div></main>';return}
+  
+  if(!S.me&&!S.admin){a.innerHTML=authView();return}
+  requestAnimationFrame(count);a.innerHTML=shell(S.v==='admin'?adminView():S.v==='prog'?progView():S.v==='chat'?chatView():S.v==='sched'?schedView():S.v==='sub'?subjectView():homeView());
+}
+function count(){document.querySelectorAll('[data-n]').forEach(e=>{const n=+e.dataset.n,t0=performance.now(),f=t=>{const p=Math.min(1,(t-t0)/900);e.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+const ART=`<svg class="art" viewBox="0 0 300 220" aria-hidden="true">
+<circle class="glow" cx="150" cy="105" r="82" fill="#fff"/>
+<g class="orb"><circle cx="150" cy="105" r="98" fill="none" stroke="#fff" stroke-opacity=".4" stroke-dasharray="3 9"/><circle cx="248" cy="105" r="7" fill="#fde047"/><circle cx="52" cy="105" r="5" fill="#67e8f9"/></g>
+<g class="bob2"><path d="M70 152Q110 136 150 152V192Q110 176 70 192Z" fill="#fff"/><path d="M230 152Q190 136 150 152V192Q190 176 230 192Z" fill="#e0e7ff"/><path d="M150 152V192" stroke="#6366f1" stroke-width="3"/><path d="M84 162Q112 152 138 162M84 172Q112 162 138 172M162 162Q188 152 216 162M162 172Q188 162 216 172" stroke="#a5b4fc" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+<g class="bob"><polygon points="150,48 218,76 150,104 82,76" fill="#1e1b4b"/><path d="M110 92v24q40 22 80 0v-24l-40 17z" fill="#312e81"/><g class="tas"><line x1="208" y1="79" x2="208" y2="110" stroke="#fde047" stroke-width="3"/><circle cx="208" cy="115" r="5.5" fill="#fde047"/></g></g>
+<path class="st" d="M40 48l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#fde047"/>
+<path class="st" style="animation-delay:.7s" d="M258 40l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#fff"/>
+<path class="st" style="animation-delay:1.4s" d="M255 150l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#67e8f9"/>
+<path class="st" style="animation-delay:1s" d="M30 140l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#f9a8d4"/>
+<path class="wv1" d="M-80 205q40-15 80 0t80 0 80 0 80 0 80 0 80 0v20h-480z" fill="#fff" opacity=".28"/>
+<path class="wv2" d="M-80 212q40-12 80 0t80 0 80 0 80 0 80 0 80 0v14h-480z" fill="#fff" opacity=".22"/>
+</svg>`;
+function banner(){return `<section class="hero hs">${S.site.banner?`<div class="bn" style="background-image:url(/_blob/${esc(S.site.banner)})"></div>`:''}${ART}<h1>${esc(S.site.name)}</h1><p>${esc(S.site.tagline)}</p></section>`}
+function authView(){
+  if(S.mode==='admin')return adminAuth();
+  const su=S.mode==='signup';
+  return `<main>${banner()}<div class="card auth"><h2>${esc(S.site.name)}</h2><p class="mu">${su?'إنشاء حساب جديد (لازم قبل الدخول)':'تسجيل الدخول'}</p>
+  ${su?'<input id="fn" placeholder="الاسم بالكامل">':''}
+  <input id="un" placeholder="اسم المستخدم (إنجليزي/أرقام)" autocapitalize="off" dir="ltr">
+  <input id="pw" type="password" placeholder="كلمة المرور (6 أحرف على الأقل)" dir="ltr">
+  <div class="err">${esc(S.err)}</div>
+  <button class="b" onclick="${su?'signup()':'login()'}">${su?'إنشاء الحساب':'دخول'}</button>
+  <button class="g" onclick="S.mode='${su?'login':'signup'}';S.err='';render(true)">${su?'عندي حساب':'إنشاء حساب جديد'}</button>
+  </div></main>`;
+}
+async function signup(){
+  const n=val('fn'),u=val('un').toLowerCase(),p=$('pw').value;
+  if(!n)return err('اكتب الاسم');
+  if(!/^[a-z0-9_]{3,20}$/.test(u))return err('اسم المستخدم 3-20 حرف إنجليزي أو أرقام');
+  if(p.length<6)return err('كلمة المرور قصيرة');
+  const r=await db.doc('accounts/'+u).get();
+  if(r.exists)return err('اسم المستخدم مستخدم');
+  await db.doc('accounts/'+u).set({name:n,h:await hash(u+':'+p),active:true,c:Date.now()});
+  enter(u);
+}
+async function login(){
+  const u=val('un').toLowerCase(),p=$('pw').value;
+  try{const a=await db.doc('adminauth/main').get();if(a.exists&&u===a.data().u){if(a.data().h!==await hash('admin:'+u+':'+p))return err('كلمة المرور غلط');S.admin=true;S.v='admin';S.err='';return render(true)}}catch(e){}
+  const r=await db.doc('accounts/'+u).get();
+  if(!r.exists)return err('الحساب غير موجود، أنشئ حساب أولًا');
+  const d=r.data();
+  if(d.h!==await hash(u+':'+p))return err('كلمة المرور غلط');
+  if(d.active===false)return err('الحساب موقوف');
+  enter(u);
+}
+function err(m){S.err=m;render(true)}
+function enter(u){S.me=u;S.err='';S.v='home';try{localStorage.setItem('me',u)}catch(e){}render(true)}
+async function openAdmin(){S.mode='admin';S.err='';S.adm=undefined;render(true);try{const r=await db.doc('adminauth/main').get();S.adm=r.exists?r.data():null}catch(e){S.adm=false}render(true)}
+function adminAuth(){
+  const a=S.adm,setup=a===null;
+  let f='<p class="mu">جاري التحقق…</p>';
+  if(a===false||(a!==undefined&&!S.can))f='<p class="bad">حساب الأدمن متاح فقط لصاحب الصفحة أو من عنده صلاحية تعديل عليها في claude.ai. افتح الرابط بحسابك.</p>';
+  else if(a!==undefined)f=`<p class="mu">${setup?'أول مرة: أنشئ حساب الأدمن':'تسجيل دخول الأدمن'}</p><input id="au" dir="ltr" autocapitalize="off" placeholder="اسم مستخدم الأدمن"><input id="ap" type="password" dir="ltr" placeholder="كلمة المرور">${setup?'<input id="ap2" type="password" dir="ltr" placeholder="تأكيد كلمة المرور">':''}<div class="err">${esc(S.err)}</div><button class="b" onclick="${setup?'setupAdmin()':'adminLogin()'}">${setup?'إنشاء حساب الأدمن':'دخول'}</button>`;
+  return `<main><div class="card auth"><h2>🔑 الأدمن</h2>${f}<hr><button class="g" onclick="S.mode='login';S.err='';render(true)">رجوع</button></div></main>`;
+}
+async function setupAdmin(){
+  const u=val('au').toLowerCase(),p=$('ap').value;
+  if(!/^[a-z0-9_]{3,20}$/.test(u))return err('اسم المستخدم 3-20 حرف إنجليزي أو أرقام');
+  if(p.length<8)return err('كلمة المرور 8 أحرف على الأقل');
+  if(p!==$('ap2').value)return err('كلمتا المرور غير متطابقتين');
+  await db.doc('adminauth/main').set({u,h:await hash('admin:'+u+':'+p)});
+  S.admin=true;S.v='admin';S.err='';render(true);
+}
+async function adminLogin(){
+  const u=val('au').toLowerCase(),p=$('ap').value;
+  if(u!==S.adm.u||S.adm.h!==await hash('admin:'+u+':'+p))return err('بيانات الأدمن غير صحيحة');
+  S.admin=true;S.v='admin';S.err='';render(true);
+}
+async function changeAdmin(){
+  const u=val('nu').toLowerCase(),p=$('np').value;
+  if(!/^[a-z0-9_]{3,20}$/.test(u)||p.length<8)return alert('اسم مستخدم 3-20 حرف إنجليزي، وكلمة مرور 8 أحرف على الأقل');
+  await db.doc('adminauth/main').set({u,h:await hash('admin:'+u+':'+p)});
+  toast('تم تحديث بيانات الأدمن ✓');
+}
+function logout(q){S.mode='login';S.me=null;S.admin=false;S.v='home';try{localStorage.removeItem('me')}catch(e){}render(true)}
+function go(v,id){S.v=v;if(id)S.sid=id;render(true);scrollTo(0,0)}
+function shell(body){
+  const n=(v,t)=>`<button class="${S.v===v?'on':''}" onclick="go('${v}')">${t}</button>`;
+  const me=S.accts.find(x=>x.id===S.me);
+  return `<header><div class="hd">${S.site.logo?`<img class="lg" alt="" src="/_blob/${esc(S.site.logo)}">`:''}<div><b>${esc(S.site.name)}</b><small>${S.admin?'<span class="dot"></span>وضع الأدمن':esc(me?'أهلًا '+me.name:S.site.tagline)}</small></div></div>
+  <nav>${n('home','المواد')}${S.me?n('prog','🏆 إنجازي'):''}${S.admin||S.chat.on!==false?n('chat','💬 الشات'):''}${n('sched','جدول المحاضرات')}${S.admin?n('admin','⚙️ لوحة التحكم'):`<button onclick="S.sideOpen=!S.sideOpen;render(true)">👤 حسابي</button>`}<button onclick="logout()">خروج</button></nav></header><main${S.me?' class="wide"':''}>${S.me?`<div class="lay"><aside class="side ${S.sideOpen?'open':''}">${sideView()}</aside><div>${body}</div></div>`:body}</main>`;
+}
+function homeView(){
+  if(!S.subjects.length)return `<div class="card"><h2>المواد</h2><p class="mu">مفيش مواد لسه.${S.admin?' ضيفها من لوحة التحكم.':''}</p></div>`;
+  return `<section class="hero">${S.site.banner?`<div class="bn" style="background-image:url(/_blob/${esc(S.site.banner)})"></div>`:''}${ART}<h1>${esc(S.site.name)}</h1><p>${esc(S.site.tagline)}</p><div class="stats"><div><b data-n="${S.subjects.length}">0</b><span>مادة</span></div><div><b data-n="${S.items.filter(i=>i.type==='video').length}">0</b><span>فيديو</span></div><div><b data-n="${S.items.length}">0</b><span>محتوى</span></div></div></section>${newsBox()}<h2>المواد الدراسية</h2><div class="grid">${S.subjects.map((s,k)=>`<div class="card sub" style="--i:${k}" onclick="go('sub','${s.id}')">${s.img?`<div class="cv" style="background-image:url(/_blob/${esc(s.img)})"></div>`:`<div class="ic">${['📘','🧪','📐','💻','🌍','🎨'][k%6]}</div>`}<h3>${esc(s.name)}</h3><span class="mu">${S.items.filter(i=>i.sid===s.id).length} عنصر</span></div>`).join('')}</div>`;
+}
+function ytEmbed(u){
+  const m=String(u).match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/);
+  return m?'https://www.youtube.com/embed/'+m[1]:/^https:\/\//.test(u)?u:'';
+}
+function itemView(i){
+  let b='';
+  if(i.type==='video'){
+    if(i.aid)b=`<video controls preload="metadata" src="/_blob/${esc(i.aid)}"></video>`;
+    else if(/^https:\/\/.+\.(mp4|webm|ogg|mov)(\?|$)/i.test(i.url||''))b=`<video controls preload="metadata" src="${esc(i.url)}"></video>`;else if(ytEmbed(i.url))b=`<iframe src="${esc(ytEmbed(i.url))}" allowfullscreen></iframe>`;
+  }else if(i.type==='pdf'){
+    b=i.aid?`<a href="/_blob/${esc(i.aid)}" target="_blank"><button class="g">فتح / تحميل الملف</button></a>`:'';
+  }else if(i.type==='note'){b=`<pre>${esc(i.text)}</pre>`}
+  else if(i.type==='quiz'){
+    const qs=i.q||[];
+    b=qs.map((q,k)=>`<div class="q"><b>${k+1}. ${esc(q.q)}</b>${q.o.map((o,j)=>`<label><input type="radio" style="width:auto;margin:0 0 0 6px" name="${i.id}_${k}" value="${j}">${esc(o)}</label>`).join('')}</div>`).join('')+
+    `<button class="b" onclick="checkQuiz('${i.id}')">تصحيح</button> <b id="r_${i.id}"></b>`;
+  }
+  const ad=S.admin?`<div><button class="g" onclick="editItem('${i.id}')">تعديل</button> <button class="d" onclick="delItem('${i.id}')">حذف</button></div>`:'';
+  return `<div class="card"><div class="row" style="border:0"><h3><span class="tag">${TYPES[i.type]}</span>${esc(i.title)}</h3>${ad}</div>${b}${S.me?doneBtn(i):''}</div>`;
+}
+function checkQuiz(id){
+  const it=S.items.find(x=>x.id===id);let s=0;
+  it.q.forEach((q,k)=>{const c=document.querySelector(`input[name="${id}_${k}"]:checked`);if(c&&+c.value===q.a)s++});
+  $('r_'+id).textContent=`النتيجة: ${s} من ${it.q.length}`;
+}
+function subjectView(){
+  const s=S.subjects.find(x=>x.id===S.sid);
+  if(!s)return '<div class="card">المادة غير موجودة</div>';
+  const its=S.items.filter(i=>i.sid===s.id).sort((a,b)=>a.c-b.c);
+  return `<button class="g" onclick="go('home')">→ رجوع</button>${s.img?`<div class="cvb" style="background-image:url(/_blob/${esc(s.img)})"></div>`:''}<h2>${esc(s.name)}</h2>
+  ${its.map(itemView).join('')||'<div class="card mu">لا يوجد محتوى بعد.</div>'}
+  ${S.admin?addForm(s.id):''}`;
+}
+function addForm(sid){
+  return `<div class="card"><h3>➕ إضافة محتوى</h3>
+  <select id="as">${S.subjects.map(s=>`<option value="${s.id}" ${s.id===sid?'selected':''}>${esc(s.name)}</option>`).join('')}</select>
+  <select id="at" onchange="render()">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
+  <input id="ati" placeholder="العنوان">
+  <input id="aurl" dir="ltr" placeholder="رابط الفيديو: يوتيوب / Vimeo / Google Drive / mp4 مباشر — أو ارفع ملف">
+  <input id="af" type="file" accept="video/*,application/pdf">
+  <textarea id="atx" placeholder="ملاحظة: اكتب النص هنا. كويز: سطر لكل سؤال بالشكل:&#10;السؤال | خيار1 | خيار2 | خيار3 | رقم الإجابة الصحيحة"></textarea>
+  <div class="err" id="aerr"></div><button class="b" id="abtn" onclick="addItem()">إضافة</button></div>`;
+}
+async function addItem(){
+  const type=$('at').value,title=val('ati'),btn=$('abtn'),f=$('af').files[0];
+  const o={sid:$('as').value,type,title,c:Date.now()};
+  const e=m=>$('aerr').textContent=m;
+  if(!title)return e('اكتب العنوان');
+  try{
+    if(type==='note'){o.text=val('atx');if(!o.text)return e('اكتب الملاحظة')}
+    if(type==='quiz'){
+      o.q=val('atx').split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(p=>p.length>=4).map(p=>({q:p[0],o:p.slice(1,-1),a:Math.max(0,(+p.at(-1)||1)-1)}));
+      if(!o.q.length)return e('صيغة الكويز غير صحيحة');
+    }
+    if(type==='video'||type==='pdf'){
+      if(type==='video'&&val('aurl')){const L1=val('aurl');if(!ytEmbed(L1)&&!/^https:\/\/.+\.(mp4|webm|ogg|mov)(\?|$)/i.test(L1))return e('الرابط غير مدعوم: استخدم يوتيوب أو Vimeo أو Google Drive أو رابط mp4 مباشر');o.url=L1}
+      else if(f){
+        if(!assets)return e('رفع الملفات غير متاح');
+        btn.textContent='جاري الرفع…';btn.disabled=true;
+        o.aid=(await assets.upload(f)).id;
+      }else return e('اختر ملفًا'+(type==='video'?' أو حط رابط':''));
+    }
+    await db.doc('items/'+uid()).set(o);toast('تمت الإضافة ✓');render(true);
+  }catch(x){e('فشل: '+(x.message||x.code||'خطأ'));btn.textContent='إضافة';btn.disabled=false}
+}
+async function editItem(id){
+  const i=S.items.find(x=>x.id===id);
+  const t=prompt('العنوان',i.title);if(t===null)return;
+  const u={title:t};
+  if(i.type==='note'){const x=prompt('النص',i.text);if(x!==null)u.text=x}
+  await db.doc('items/'+id).update(u);
+}
+async function delItem(id){if(confirm('حذف العنصر؟'))await db.doc('items/'+id).delete()}
+function schedView(){
+  const rows=[...S.sched].sort((a,b)=>a.d-b.d||String(a.t).localeCompare(a.t));
+  return `<h2>جدول المحاضرات</h2><div class="card tw"><table><tr><th>اليوم</th><th>الوقت</th><th>المادة</th><th>المكان</th><th>المحاضر</th></tr>
+  ${rows.map(r=>`<tr><td>${DAYS[r.d]}</td><td>${esc(r.t)}</td><td>${esc(r.s)}</td><td>${esc(r.p)}</td><td>${esc(r.l)}</td></tr>`).join('')||'<tr><td colspan="5" class="mu">لا توجد محاضرات</td></tr>'}</table></div>`;
+}
+function adminView(){
+  const T=(k,t)=>`<button class="${S.tab===k?'on':''}" onclick="S.tab='${k}';render(true)">${t}</button>`;
+  let b='';
+  if(S.tab==='subjects'){
+    b=`<div class="card"><h3>المواد</h3>${S.subjects.map(s=>`<div class="row"><span>${esc(s.name)}</span><span><button class="g" onclick="upSub('${s.id}')">🖼️ صورة</button> <button class="g" onclick="renSub('${s.id}')">تعديل</button> <button class="g" onclick="go('sub','${s.id}')">فتح</button> <button class="d" onclick="delSub('${s.id}')">حذف</button></span></div>`).join('')||'<p class="mu">لا توجد مواد</p>'}
+    <input id="sn" placeholder="اسم مادة جديدة"><button class="b" onclick="addSub()">إضافة مادة</button></div>`;
+  }else if(S.tab==='content'){
+    b=S.subjects.length?addForm(S.sid)+`<div class="card"><h3>كل المحتوى</h3>${S.items.map(i=>`<div class="row"><span><span class="tag">${TYPES[i.type]}</span>${esc(i.title)} <span class="mu">(${esc(S.subjects.find(s=>s.id===i.sid)?.name||'؟')})</span></span><span><button class="g" onclick="editItem('${i.id}')">تعديل</button> <button class="d" onclick="delItem('${i.id}')">حذف</button></span></div>`).join('')||'<p class="mu">فارغ</p>'}</div>`:'<div class="card">ضيف مادة أولًا</div>';
+  }else if(S.tab==='sched'){
+    b=`<div class="card"><h3>إضافة محاضرة</h3><select id="sd">${DAYS.map((d,i)=>`<option value="${i}">${d}</option>`).join('')}</select>
+    <input id="st" type="time"><input id="ss" placeholder="المادة"><input id="sp" placeholder="المكان / القاعة"><input id="sl" placeholder="المحاضر">
+    <button class="b" onclick="addSched()">إضافة</button></div><div class="card"><h3>المحاضرات</h3>${S.sched.map(r=>`<div class="row"><span>${DAYS[r.d]} ${esc(r.t)} — ${esc(r.s)} (${esc(r.p)}) ${esc(r.l)}</span><span><button class="g" onclick="editSched('${r.id}')">تعديل</button> <button class="d" onclick="delDoc('sched','${r.id}')">حذف</button></span></div>`).join('')||'<p class="mu">فارغ</p>'}</div>`;
+  }else if(S.tab==='users'){b=usersView()}else if(false){
+    b=`<div class="card"><h3>حسابات الطلاب (${S.accts.length})</h3>${S.accts.map(a=>`<div class="row"><span>${esc(a.name)} <span class="mu" dir="ltr">@${esc(a.id)}</span> ${a.active===false?'<span class="bad">موقوف</span>':''}</span><span><button class="g" onclick="togUser('${a.id}')">${a.active===false?'تفعيل':'إيقاف'}</button> <button class="g" onclick="resetPw('${a.id}')">كلمة مرور</button> <button class="d" onclick="delDoc('accounts','${a.id}')">حذف</button></span></div>`).join('')||'<p class="mu">لا يوجد طلاب</p>'}</div>`;
+  }else if(S.tab==='dev'){b=devView()}else if(S.tab==='news'){b=newsAdm()}else if(S.tab==='chat'){b=chatAdm()}else{
+    b=`<div class="card"><h3>إعدادات الموقع</h3><input id="wn" value="${esc(S.site.name)}" placeholder="اسم الموقع"><input id="wt" value="${esc(S.site.tagline)}" placeholder="الشعار"><label class="mu">اللون الرئيسي</label><input id="wc" type="color" value="${esc(S.site.color||'#2563eb')}"><button class="b" onclick="saveSite()">حفظ</button></div><div class="card"><h3>🔑 بيانات دخول الأدمن</h3><input id="nu" dir="ltr" placeholder="اسم مستخدم جديد"><input id="np" type="password" dir="ltr" placeholder="كلمة مرور جديدة (8 أحرف+)"><button class="b" onclick="changeAdmin()">تحديث</button></div><div class="card"><h3>🖼️ صور الموقع</h3>${[['logo','اللوجو (أيقونة الموقع)'],['banner','صورة الغلاف (خلفية الهيرو)']].map(([k,t])=>`<div class="row"><span>${t}${S.site[k]?`<img class="pv" alt="" src="/_blob/${esc(S.site[k])}">`:''}</span><span><button class="g" onclick="upSite('${k}')">رفع</button>${S.site[k]?` <button class="d" onclick="rmSite('${k}')">حذف</button>`:''}</span></div>`).join('')}<p class="mu">صور المواد: من تبويب المواد زرار "صورة".</p></div>`;
+  }
+  return `<div class="adh"><div><div><h2>لوحة التحكم</h2><span class="mu"><span class="dot"></span>أهلًا بيك يا أدمن</span></div><div class="stats sd"><div><b data-n="${S.subjects.length}">0</b><span>مواد</span></div><div><b data-n="${S.items.length}">0</b><span>محتوى</span></div><div><b data-n="${S.sched.length}">0</b><span>محاضرات</span></div><div><b data-n="${S.accts.length}">0</b><span>طلاب</span></div></div></div></div><div class="tabs">${T('subjects','المواد')}${T('content','المحتوى')}${T('sched','الجدول')}${T('news','📰 الأخبار')}${T('users','الطلاب')}<button class="${S.tab==='dev'?'on':''}" onclick="S.tab='dev';loadSess()">📱 الأجهزة</button><button class="${S.tab==='chat'?'on':''}" onclick="S.tab='chat';loadChat();render(true)">💬 الشات</button>${T('site','الموقع')}</div><div class="tc">${b}</div>`;
+}
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2700)}
+function pick(cb){const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=()=>i.files[0]&&cb(i.files[0]);i.click()}
+async function up(f){if(!assets){toast('رفع الصور غير متاح');return null}try{toast('جاري رفع الصورة…');return(await assets.upload(f)).id}catch(e){toast('فشل الرفع: '+(e.message||e.code||''));return null}}
+function upSite(k){pick(async f=>{const id=await up(f);if(id){await db.doc('settings/site').set({...S.site,[k]:id});toast('تم الرفع ✓')}})}
+async function rmSite(k){const o={...S.site};delete o[k];await db.doc('settings/site').set(o);toast('تم الحذف')}
+function upSub(sid){pick(async f=>{const id=await up(f);if(id){await db.doc('subjects/'+sid).update({img:id});toast('تم الرفع ✓')}})}
+async function addSub(){const n=val('sn');if(n){await db.doc('subjects/'+uid()).set({name:n,c:Date.now()});toast('تمت إضافة المادة ✓');render(true)}}
+async function renSub(id){const s=S.subjects.find(x=>x.id===id),n=prompt('الاسم الجديد',s.name);if(n)await db.doc('subjects/'+id).update({name:n})}
+async function delSub(id){if(!confirm('حذف المادة وكل محتواها؟'))return;for(const i of S.items.filter(x=>x.sid===id))await db.doc('items/'+i.id).delete();await db.doc('subjects/'+id).delete()}
+async function addSched(){const s=val('ss');if(!s)return;await db.doc('sched/'+uid()).set({d:+$('sd').value,t:val('st'),s,p:val('sp'),l:val('sl')});toast('تمت إضافة المحاضرة ✓');render(true)}
+async function editSched(id){const r=S.sched.find(x=>x.id===id);const s=prompt('المادة',r.s);if(s===null)return;const t=prompt('الوقت (مثال 10:00)',r.t);const p=prompt('المكان',r.p);const l=prompt('المحاضر',r.l);await db.doc('sched/'+id).update({s,t:t??r.t,p:p??r.p,l:l??r.l})}
+async function delDoc(c,id){if(confirm('تأكيد الحذف؟'))await db.doc(c+'/'+id).delete()}
+async function togUser(id){const a=S.accts.find(x=>x.id===id);await db.doc('accounts/'+id).update({active:a.active===false})}
+async function resetPw(id){const p=prompt('كلمة المرور الجديدة (6 أحرف على الأقل)');if(p&&p.length>=6)await db.doc('accounts/'+id).update({h:await hash(id+':'+p)})}
+async function saveSite(){await db.doc('settings/site').set({...S.site,name:val('wn')||'منصة الطلاب',tagline:val('wt'),color:$('wc').value});toast('تم الحفظ ✓');render(true)}
+const API=async(m,p,b)=>{const r=await fetch('/api'+p,{method:m,headers:b?{'Content-Type':'application/json'}:{},body:b?JSON.stringify(b):undefined});let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw Object.assign(new Error(j.error||'خطأ'),{code:r.status});return j};
+const L=[];
+async function pull(l){try{const d=await API('GET','/d/'+l.c+(l.id?'/'+l.id:'')),j=JSON.stringify(d);if(j===l.j)return;l.j=j;l.f(l.id?{exists:true,data:()=>d}:{docs:d.map(x=>({id:x.id,data:()=>{const o={...x};delete o.id;return o}}))})}catch(e){if(e.code===404&&l.id)l.f({exists:false});if(e.code===401&&(S.me||S.admin)){toast('انتهت الجلسة');logout()}}}
+const refresh=()=>L.forEach(pull);
+setInterval(()=>{if(!document.hidden)refresh()},5000);
+db={doc(p){const[c,id]=p.split('/'),u='/d/'+c+'/'+id;return{
+ async get(){try{const d=await API('GET',u);return{exists:true,data:()=>d}}catch(e){if(e.code===404)return{exists:false};throw e}},
+ async set(d){const r=await API('PUT',u,d);refresh();return r},async update(d){const r=await API('PATCH',u,d);refresh();return r},async delete(){const r=await API('DELETE',u);refresh();return r},
+ onSnapshot(f){const l={c,id,f};L.push(l);pull(l)}}},collection(c){return{onSnapshot(f){const l={c,f};L.push(l);pull(l)}}}};
+assets={async upload(f){const fd=new FormData();fd.append('f',f);const r=await fetch('/api/upload',{method:'POST',body:fd});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'فشل الرفع');return j}};
+let started=0;
+function start(){if(started)return;started=1;
+ const sub=(c,k,f)=>db.collection(c).onSnapshot(s=>{S[k]=s.docs.map(d=>({id:d.id,...d.data()}));if(f)S[k].sort(f);render()});
+ sub('subjects','subjects',(a,b)=>a.c-b.c);sub('items','items');sub('sched','sched');sub('accounts','accts',(a,b)=>a.c-b.c);sub('news','news',(a,b)=>b.c-a.c);if(S.me)loadProg();loadChat();
+ db.doc('settings/site').onSnapshot(s=>{if(s.exists)S.site={...S.site,...s.data()};render()})}
+function enter(r){S.err='';if(r.role==='admin'){S.admin=true;S.me=null;S.v='admin'}else{S.me=r.id;S.admin=false;S.v='home'}start();render(true)}
+async function signup(){const n=val('fn'),u=val('un').toLowerCase(),p=$('pw').value;
+ if(!n)return err('اكتب الاسم');if(!/^[a-z0-9_]{3,20}$/.test(u))return err('اسم المستخدم 3-20 حرف إنجليزي أو أرقام');if(p.length<6)return err('كلمة المرور قصيرة');
+ try{enter(await API('POST','/signup',{name:n,u,p,did:DID}))}catch(e){err(e.message)}}
+async function login(){try{enter(await API('POST','/login',{u:val('un').toLowerCase(),p:$('pw').value,did:DID}))}catch(e){err(e.message)}}
+async function logout(){try{await API('POST','/logout')}catch(e){}L.length=0;started=0;S.me=null;S.admin=false;S.v='home';S.mode='login';S.subjects=[];S.items=[];S.sched=[];S.accts=[];S.news=[];S.prog={};S.chat={};S.stu=null;render(true)}
+async function resetPw(id){const p=prompt('كلمة المرور الجديدة (6 أحرف على الأقل)');if(p&&p.length>=6){await API('POST','/admin/reset',{id,p});toast('تم تغيير كلمة المرور ✓')}}
+async function changeAdmin(){const u=val('nu').toLowerCase(),p=$('np').value;try{await API('POST','/admin/creds',{u,p});toast('تم تحديث بيانات الأدمن ✓')}catch(e){toast(e.message)}}
+function ytEmbed(u){u=String(u).trim();let m;
+ if(m=u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([\w-]{11})/))return'https://www.youtube.com/embed/'+m[1]+'?rel=0';
+ if(m=u.match(/vimeo\.com\/(?:video\/)?(\d+)/))return'https://player.vimeo.com/video/'+m[1];
+ if(m=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/))return'https://drive.google.com/file/d/'+m[1]+'/preview';
+ if(m=u.match(/dailymotion\.com\/video\/(\w+)/))return'https://www.dailymotion.com/embed/video/'+m[1];
+ return''}
+async function loadSess(){try{S.sess=await API('GET','/admin/sessions')}catch(e){toast(e.message)}render(true)}
+async function kill(id,b){if(!confirm(b?'طرد وحظر هذا الجهاز؟':'طرد هذه الجلسة؟'))return;await API('POST','/admin/kill',{id,block:b});toast('تم ✓');loadSess()}
+async function unblock(d){await API('POST','/admin/unblock',{did:d});loadSess()}
+async function saveMax(){await API('POST','/admin/max',{max:+$('mx').value});toast('تم الحفظ ✓');loadSess()}
+function devView(){const x=S.sess||{sessions:[],blocked:[],max:2};
+ return `<div class="card"><h3>📱 الحد الأقصى للأجهزة لكل طالب</h3><input id="mx" type="number" min="1" max="50" value="${x.max}"><button class="b" onclick="saveMax()">حفظ</button></div>
+ <div class="card"><h3>الجلسات النشطة (${x.sessions.length})</h3>${x.sessions.map(s=>`<div class="row"><span><b>${esc(s.name)}</b> <span class="tag">${s.role==='admin'?'أدمن':'@'+esc(s.uid)}</span>${s.me?'<span class="tag">أنت</span>':''}<br><span class="mu">${esc(s.dev)} • ${esc(s.ip)} • ${new Date(s.last).toLocaleString('ar-EG')}</span></span>${s.me?'':`<span><button class="g" onclick="kill('${esc(s.id)}',0)">طرد</button> <button class="d" onclick="kill('${esc(s.id)}',1)">طرد وحظر</button></span>`}</div>`).join('')||'<p class="mu">لا توجد جلسات</p>'}</div>
+ <div class="card"><h3>الأجهزة المحظورة (${x.blocked.length})</h3>${x.blocked.map(b=>`<div class="row"><span>${esc(b.name)} <span class="mu">${esc(b.dev)}</span></span><button class="g" onclick="unblock('${esc(b.did)}')">رفع الحظر</button></div>`).join('')||'<p class="mu">لا يوجد</p>'}</div>`}
+
+function avatar(a,n,z){const st=`width:${z}px;height:${z}px`;return a?`<img class="av" style="${st}" src="/_blob/${esc(a)}" alt="">`:`<span class="av ph" style="${st};font-size:${Math.round(z/2.2)}px">${esc(((n||'?').trim()[0])||'?')}</span>`}
+function sideView(){const me=S.accts.find(x=>x.id===S.me)||{},done=Object.keys(S.prog).length,tot=S.items.length,pc=tot?Math.round(done/tot*100):0;
+ return `<div class="card"><div class="avw" onclick="pickAv()">${avatar(me.avatar,me.name,88)}<span class="cam">📷</span></div><h3>${esc(me.name)}</h3><div class="mu">@${esc(S.me)}</div><span class="tag" dir="ltr">UID ${esc(me.uid)}</span>
+ <div class="pb" style="margin:14px 0 4px"><i style="--w:${pc}%"></i></div><div class="mu">إنجازك ${pc}% (${done}/${tot})</div>
+ <button class="g" style="width:100%;margin-top:10px" onclick="pickAv()">🖼️ تغيير الصورة</button>
+ <details style="margin-top:10px;text-align:start" ${S.pwOpen?'open':''} ontoggle="S.pwOpen=this.open"><summary class="mu" style="cursor:pointer">🔒 تغيير كلمة المرور</summary><input id="op" type="password" placeholder="كلمة المرور الحالية"><input id="np2" type="password" placeholder="الجديدة (6 أحرف+)"><button class="b" style="width:100%" onclick="chgPw()">حفظ</button></details></div>`}
+function pickAv(){pick(async f=>{if(f.size>2097152)return toast('الصورة أكبر من 2 ميجا');const fd=new FormData();fd.append('f',f);try{const r=await fetch('/api/me/avatar',{method:'POST',body:fd}),j=await r.json();if(!r.ok)throw new Error(j.error);toast('تم تحديث الصورة ✓');refresh()}catch(e){toast(e.message||'فشل')}})}
+async function chgPw(){try{await API('POST','/me/password',{old:$('op').value,p:$('np2').value});$('op').value='';$('np2').value='';toast('تم تغيير كلمة المرور ✓')}catch(e){toast(e.message)}}
+async function loadProg(){try{S.prog=await API('GET','/progress');render()}catch(e){}}
+function doneBtn(i){return `<div style="margin-top:10px"><button class="${S.prog[i.id]?'b':'g'}" onclick="togDone('${i.id}')">${S.prog[i.id]?'✅ تم الإنجاز':'☐ علّم كمنجز'}</button></div>`}
+async function togDone(id){const on=!S.prog[id];try{await API('POST','/progress',{item:id,done:on});if(on)S.prog[id]={t:Date.now()};else delete S.prog[id];render(true)}catch(e){toast(e.message)}}
+function checkQuiz(id){const it=S.items.find(x=>x.id===id);let s=0;it.q.forEach((q,k)=>{const c=document.querySelector(`input[name="${id}_${k}"]:checked`);if(c&&+c.value===q.a)s++});
+ const sc=s+'/'+it.q.length;$('r_'+id).textContent=`النتيجة: ${s} من ${it.q.length}`;if(S.me){S.prog[id]={t:Date.now(),score:sc};API('POST','/progress',{item:id,done:true,score:sc}).catch(()=>{})}}
+function progView(){let tot=0,done=0;
+ const rows=S.subjects.map(s=>{const its=S.items.filter(i=>i.sid===s.id).sort((a,b)=>a.c-b.c),d=its.filter(i=>S.prog[i.id]).length;tot+=its.length;done+=d;const pc=its.length?Math.round(d/its.length*100):0;
+  return `<div class="card"><div class="row" style="border:0"><h3>${esc(s.name)}</h3><span class="tag">${d}/${its.length} • ${pc}%</span></div><div class="pb"><i style="--w:${pc}%"></i></div>${its.map(i=>{const p=S.prog[i.id];return `<div class="row"><span>${p?'✅':'⬜'} <span class="tag">${TYPES[i.type]}</span>${esc(i.title)}</span><span class="mu">${p?new Date(p.t).toLocaleDateString('ar-EG')+(p.score?' • '+esc(p.score):''):''}</span></div>`}).join('')||'<p class="mu">لا يوجد محتوى</p>'}</div>`}).join('');
+ const pc=tot?Math.round(done/tot*100):0;
+ return `<h2>🏆 إنجاز المهام</h2><div class="card"><div class="row" style="border:0"><div><div class="big"><span data-n="${pc}">0</span>%</div><span class="mu">إجمالي إنجازك: ${done} من ${tot}</span></div><div style="flex:1;min-width:160px"><div class="pb" style="height:16px"><i style="--w:${pc}%"></i></div></div></div></div>${rows||'<div class="card mu">لا توجد مواد بعد</div>'}`}
+function newsBox(){const n=[...S.news].sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||b.c-a.c);
+ if(!n.length)return S.admin?'<div class="card mu">📰 مفيش أخبار — ضيف من لوحة التحكم ← الأخبار</div>':'';
+ return `<section class="news"><div class="nh"><span class="live"></span><h2 style="margin:0">آخر الأخبار</h2></div><div class="nl">${n.map((x,k)=>`<article class="nc" style="--i:${k}">${x.pin?'<span class="pin">📌</span>':''}${Date.now()-x.c<2592e5?'<span class="nw">جديد</span>':''}<h3>${esc(x.title)}</h3><p>${esc(x.text)}</p><time>${new Date(x.c).toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'})}</time></article>`).join('')}</div></section>`}
+function newsAdm(){return `<div class="card"><h3>➕ خبر جديد</h3><input id="nt" placeholder="عنوان الخبر"><textarea id="nx" placeholder="نص الخبر"></textarea><label class="mu"><input id="np3" type="checkbox" style="width:auto;margin:0 6px"> تثبيت في الأعلى</label><br><br><button class="b" onclick="addNews()">نشر</button></div>
+ <div class="card"><h3>الأخبار (${S.news.length})</h3>${S.news.map(n=>`<div class="row"><span>${n.pin?'📌 ':''}<b>${esc(n.title)}</b><br><span class="mu">${esc((n.text||'').slice(0,80))}</span></span><span><button class="g" onclick="pinNews('${n.id}')">${n.pin?'إلغاء التثبيت':'تثبيت'}</button> <button class="g" onclick="editNews('${n.id}')">تعديل</button> <button class="d" onclick="delDoc('news','${n.id}')">حذف</button></span></div>`).join('')||'<p class="mu">لا توجد أخبار</p>'}</div>`}
+async function addNews(){const t=val('nt');if(!t)return toast('اكتب العنوان');await db.doc('news/'+uid()).set({title:t,text:val('nx'),pin:$('np3').checked,c:Date.now()});toast('تم النشر ✓');render(true)}
+async function editNews(id){const n=S.news.find(x=>x.id===id),t=prompt('العنوان',n.title);if(t===null)return;const x=prompt('النص',n.text);await db.doc('news/'+id).update({title:t,text:x??n.text})}
+async function pinNews(id){const n=S.news.find(x=>x.id===id);await db.doc('news/'+id).update({pin:!n.pin})}
+async function loadChat(){const was=S.chat.on;try{S.chat=await API('GET','/chat')}catch(e){return}if($('msgs'))paintChat();else if(S.chat.on!==was||S.v==='chat')render()}
+function msgsHtml(){const m=S.chat.msgs||[];if(!m.length)return '<p class="mu" style="text-align:center">ابدأ المحادثة 👋</p>';
+ return m.map(x=>{const me=x.role==='admin'?S.admin:x.uid===S.me;return `<div class="m ${me?'me':''}">${avatar(x.avatar,x.name,32)}<div class="bb"><div class="mn">${esc(x.name)}${x.role==='admin'?' <span class="tag">أدمن</span>':''} <span class="mu">${new Date(x.t).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}</span>${S.admin?` <a onclick="delMsg(${x.id})" style="cursor:pointer">🗑</a>`:''}</div>${esc(x.text)}</div></div>`}).join('')}
+function paintChat(){const el=$('msgs');if(!el)return;const near=el.scrollHeight-el.scrollTop-el.clientHeight<90;el.innerHTML=msgsHtml();if(near)el.scrollTop=el.scrollHeight}
+function chatView(){const c=S.chat;if(c.on===false&&!S.admin)return '<div class="card"><h2>💬 الشات</h2><p class="mu">الشات مقفول حاليًا من الأدمن.</p></div>';
+ setTimeout(()=>{const el=$('msgs');if(el){el.scrollTop=el.scrollHeight;loadChat()}},0);
+ return `<h2>💬 الشات العام ${c.on===false?'<span class="tag">مقفول للطلاب</span>':''}</h2><div class="card chat"><div class="msgs" id="msgs">${msgsHtml()}</div><div class="cin"><input id="ci" maxlength="500" placeholder="اكتب رسالة…" onkeydown="if(event.key==='Enter')sendChat()"><button class="b" onclick="sendChat()">إرسال</button></div></div>`}
+async function sendChat(){const t=val('ci');if(!t)return;$('ci').value='';try{await API('POST','/chat',{text:t});loadChat()}catch(e){toast(e.message)}}
+async function delMsg(id){await API('DELETE','/admin/chat/'+id);loadChat()}
+function chatAdm(){const on=S.chat.on!==false;return `<div class="card"><h3>💬 التحكم في الشات</h3><p>الحالة: <b class="${on?'ok':'bad'}">${on?'مفتوح للجميع':'مقفول للطلاب'}</b></p><button class="b" onclick="setChat(${!on})">${on?'🔒 قفل الشات':'🔓 فتح الشات'}</button> <button class="d" onclick="clearChat()">مسح كل الرسائل</button><p class="mu">لحذف رسالة معينة افتح صفحة الشات واضغط 🗑 جنبها. الأدمن يشوف الشات حتى وهو مقفول.</p></div>`}
+async function setChat(on){await API('POST','/admin/chat',{on});await loadChat();render(true)}
+async function clearChat(){if(confirm('مسح كل الرسائل؟')){await API('POST','/admin/chat',{clear:true});loadChat()}}
+let ctick=0;setInterval(()=>{if((S.me||S.admin)&&!document.hidden&&(S.v==='chat'||++ctick%8===0))loadChat()},3000);
+function usersView(){if(S.stu)return stuView(S.stu);const q=(S.q||'').trim().toLowerCase(),l=S.accts.filter(a=>!q||String(a.uid).includes(q)||(a.name||'').toLowerCase().includes(q)||a.id.includes(q));
+ return `<div class="card"><h3>👥 الطلاب (${S.accts.length})</h3><input id="uq" value="${esc(S.q||'')}" placeholder="🔎 ابحث بالـ UID أو الاسم أو اسم المستخدم" oninput="S.q=this.value;clearTimeout(window._t);window._t=setTimeout(()=>{render(true);const e=$('uq');e.focus();e.setSelectionRange(e.value.length,e.value.length)},250)">${l.map(a=>`<div class="row"><span>${avatar(a.avatar,a.name,34)}<b>${esc(a.name)}</b> <span class="tag" dir="ltr">UID ${esc(a.uid)}</span>${a.active===false?'<span class="tag bad">محظور</span>':''}</span><button class="g" onclick="openStu('${esc(a.uid)}')">⚙️ إدارة</button></div>`).join('')||'<p class="mu">لا نتائج</p>'}</div>`}
+async function openStu(u){try{S.stu=await API('GET','/admin/student/'+u);render(true)}catch(e){toast(e.message)}}
+function stuView(d){const its=S.items;return `<button class="g" onclick="S.stu=null;render(true)">→ رجوع</button>
+ <div class="card" style="margin-top:10px"><div class="row" style="border:0">${avatar(d.avatar,d.name,64)}<span style="flex:1"><h3 style="margin:0">${esc(d.name)}</h3><span class="tag" dir="ltr">UID ${esc(d.uid)}</span><span class="tag" dir="ltr">@${esc(d.id)}</span>${d.active===false?'<span class="tag bad">محظور</span>':'<span class="tag ok">نشط</span>'}<br><span class="mu">انضم ${new Date(d.c).toLocaleDateString('ar-EG')}</span></span></div>
+ <input id="sn2" value="${esc(d.name)}" placeholder="الاسم"><button class="b" onclick="stuAct({name:val('sn2')})">حفظ الاسم</button>
+ <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px"><button class="${d.active===false?'b':'d'}" onclick="stuAct({active:${d.active===false}})">${d.active===false?'✅ رفع الحظر':'🚫 حظر الحساب'}</button><button class="g" onclick="resetPw('${esc(d.id)}')">🔑 كلمة مرور جديدة</button><button class="g" onclick="stuAct({removeAvatar:true})">حذف الصورة</button><button class="g" onclick="stuAct({resetProgress:true})">تصفير الإنجاز</button><button class="g" onclick="stuAct({kick:true})">طرد من كل الأجهزة</button><button class="d" onclick="stuDel()">حذف الحساب</button></div></div>
+ <div class="card"><h3>🏆 الإنجاز (${Object.keys(d.progress).length}/${its.length})</h3>${S.subjects.map(s=>{const l=its.filter(i=>i.sid===s.id),n=l.filter(i=>d.progress[i.id]).length;return `<div class="row"><span>${esc(s.name)}</span><span class="tag">${n}/${l.length}</span></div>`}).join('')||'<p class="mu">لا مواد</p>'}</div>
+ <div class="card"><h3>📱 الأجهزة (${d.sessions.length})</h3>${d.sessions.map(x=>`<div class="row"><span>${esc(x.dev)} • ${esc(x.ip)}<br><span class="mu">${new Date(x.last).toLocaleString('ar-EG')}</span></span><button class="d" onclick="kill('${esc(x.id)}',1)">طرد وحظر</button></div>`).join('')||'<p class="mu">لا توجد جلسات</p>'}</div>`}
+async function stuAct(o){try{await API('POST','/admin/student',{uid:S.stu.uid,...o});toast('تم ✓');refresh();openStu(S.stu.uid)}catch(e){toast(e.message)}}
+async function stuDel(){if(!confirm('حذف الحساب نهائيًا؟'))return;await API('DELETE','/d/accounts/'+S.stu.id);S.stu=null;refresh();render(true)}
+async function kill(id,b){if(!confirm(b?'طرد وحظر هذا الجهاز؟':'طرد هذه الجلسة؟'))return;await API('POST','/admin/kill',{id,block:b});toast('تم ✓');await loadSess();if(S.stu)openStu(S.stu.uid)}
+(async()=>{
+ try{S.site={...S.site,...await API('GET','/site')}}catch(e){}
+ try{const m=await API('GET','/me');if(m.role==='admin'){S.admin=true;S.v='admin'}else S.me=m.id;start()}catch(e){}
+ render(true);
+})();
+</script>
+</body>
+</html>
